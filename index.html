@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>MiMusica</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<script src="config.js" defer></script>
+<script src="extras.js" defer></script>
+</head>
+<body>
+<nav class="nav">
+  <div class="brand"><img src="logo.svg" alt="">MiMusica</div>
+  <button class="tab" data-view="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Inicio</button>
+  <button class="tab" data-view="library"><svg viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M14 5l5 15"/></svg>Biblioteca</button>
+  <button class="tab" data-view="next"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h10M17 13l4 3-4 3z"/></svg>A continuación</button>
+</nav>
+
+<main>
+  <form class="search" id="search-form" role="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+    <input id="q" type="search" placeholder="¿Qué quieres escuchar?" autocomplete="off" enterkeyhint="search" aria-label="Buscar">
+  </form>
+
+  <section id="view-home">
+    <div class="chips" id="genres"></div>
+    <h2>Escuchado hace poco</h2>
+    <div class="grid" id="recent"></div>
+  </section>
+
+  <section id="view-library" hidden>
+    <h1>Tu biblioteca</h1>
+    <button class="btn" id="new-playlist">+ Nueva lista</button>
+    <div id="playlists"></div>
+  </section>
+
+  <section id="view-list" hidden>
+    <h1 id="list-title">Resultados</h1>
+    <button class="btn" id="play-all" hidden>▶ Reproducir todo</button>
+    <div id="rows"></div>
+  </section>
+
+  <section id="view-next" hidden>
+    <h1>A continuación</h1>
+    <h2>Sonando ahora</h2>
+    <div id="now-row"></div>
+    <div class="head"><h2>Lo que sigue</h2><button class="chip" id="clear-next">Vaciar</button></div>
+    <div id="next-rows"></div>
+  </section>
+</main>
+
+<footer class="player">
+  <div class="now">
+    <div class="player-art" id="player-art"></div>
+    <div class="player-meta">
+      <p class="player-title" id="player-title">Nada sonando</p>
+      <p class="player-artist" id="player-artist">Elige una canción</p>
+    </div>
+  </div>
+  <div class="transport">
+    <button class="ctrl" id="btn-prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M7 5v14M19 5l-9 7 9 7z"/></svg></button>
+    <button class="ctrl main" id="btn-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" id="play-icon"><path d="M7 4l13 8-13 8z"/></svg></button>
+    <button class="ctrl" id="btn-next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M17 5v14M5 5l9 7-9 7z"/></svg></button>
+  </div>
+  <div class="seek">
+    <span id="time">0:00</span>
+    <input id="progress" type="range" min="0" max="0" value="0" aria-label="Progreso">
+    <span id="total">0:00</span>
+  </div>
+  <div class="extra">
+    <button class="pill" id="btn-repeat">Repetir</button>
+    <button class="pill" id="btn-sleep">Temporizador</button>
+    <button class="pill" id="btn-lyrics">Letra</button>
+    <button class="pill" id="btn-mod">Mod</button>
+  </div>
+</footer>
+
+<dialog id="menu"><h3 id="menu-title"></h3><div id="menu-body"></div><button class="chip" data-close>Cerrar</button></dialog>
+<dialog id="lyrics"><h3>Letra</h3><div id="lyrics-body"></div><button class="chip" data-close>Cerrar</button></dialog>
+<p id="toast" role="status"></p>
+
+<audio id="audio" preload="auto"></audio>
+<audio id="audio-b" preload="auto"></audio>
+</body>
+</html>
